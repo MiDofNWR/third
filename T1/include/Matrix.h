@@ -13,11 +13,18 @@ namespace miit::algebra
     {
     private:
         std::vector<std::vector<int>> data;
+        size_t rows = 0;
+        size_t columns = 0;
 
     public:
         Matrix() = default;
         Matrix(const int rows, const int columns);
-        explicit Matrix(std::vector<std::vector<int>> elements);
+        explicit Matrix(const std::vector<std::vector<int>>& elements);
+        explicit Matrix(std::vector<std::vector<int>>&& elements);
+        Matrix(const Matrix& other) = default;
+        Matrix(Matrix&& other) noexcept;
+        Matrix& operator=(const Matrix& other) = default;
+        Matrix& operator=(Matrix&& other) noexcept;
 
         bool operator==(const Matrix& other) const;
         bool operator!=(const Matrix& other) const;
