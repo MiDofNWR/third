@@ -2,7 +2,8 @@
 
 namespace miit::algebra
 {
-    ZeroGenerator::ZeroGenerator() : ConstantGenerator(0)
+    int ZeroGenerator::generate() const
     {
+        return 0;
     }
 }
