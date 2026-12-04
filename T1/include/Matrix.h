@@ -12,7 +12,6 @@ namespace miit::algebra
     class Matrix
     {
     private:
-
         std::vector<std::vector<int>> data;
         size_t rows = 0;
         size_t columns = 0;
