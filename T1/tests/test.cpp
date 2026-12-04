@@ -170,3 +170,25 @@ TEST(TaskTests, HandlesMinimumIntWithoutAbsoluteValueOverflow)
     Matrix expectedSecond(std::vector<std::vector<int>>{{0, INT_MIN, 0, INT_MAX}});
     EXPECT_EQ(second.Solve(), expectedSecond);
 }
+
+TEST(MatrixTests, DimensionsStayConsistentAfterCopyMoveAndColumnRemoval)
+{
+    const std::vector<std::vector<int>> values{{1, 2, 3}, {4, 5, 6}};
+    Matrix source(values);
+    Matrix copy(source);
+    copy[0][0] = 9;
+    EXPECT_EQ(source[0][0], 1);
+    Matrix moved(std::move(copy));
+    EXPECT_EQ(moved.rowsCount(), 2);
+    EXPECT_EQ(moved.columnsCount(), 3);
+    EXPECT_EQ(copy.rowsCount(), 0);
+    EXPECT_EQ(copy.columnsCount(), 0);
+    Matrix assigned;
+    assigned = std::move(moved);
+    EXPECT_EQ(moved.rowsCount(), 0);
+    EXPECT_EQ(moved.columnsCount(), 0);
+    assigned.removeColumn(1);
+    EXPECT_EQ(assigned.rowsCount(), 2);
+    EXPECT_EQ(assigned.columnsCount(), 2);
+    EXPECT_EQ(assigned[0][1], 3);
+}
