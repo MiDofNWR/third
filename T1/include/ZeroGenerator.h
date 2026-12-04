@@ -1,11 +1,11 @@
 #pragma once
-#include "ConstantGenerator.h"
+#include "Generator.h"
 
 namespace miit::algebra
 {
-    class ZeroGenerator : public ConstantGenerator
+    class ZeroGenerator : public Generator
     {
     public:
-        ZeroGenerator();
+        int generate() const override;
     };
 }
