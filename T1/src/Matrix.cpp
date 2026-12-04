@@ -11,10 +11,12 @@ namespace miit::algebra
     {
         if (rows <= 0 || columns <= 0)
             throw std::runtime_error("Размеры матрицы должны быть положительными.");
-        data.assign(static_cast<size_t>(rows), std::vector<int>(static_cast<size_t>(columns), 0));
+        this->rows = static_cast<size_t>(rows);
+        this->columns = static_cast<size_t>(columns);
+        data.assign(this->rows, std::vector<int>(this->columns, 0));
     }
 
-    Matrix::Matrix(std::vector<std::vector<int>> elements) : data(std::move(elements))
+    Matrix::Matrix(const std::vector<std::vector<int>>& elements) : data(elements)
     {
         if (data.empty() || data.front().empty())
             throw std::runtime_error("Матрица должна содержать хотя бы одну строку и один столбец.");
@@ -22,6 +24,39 @@ namespace miit::algebra
         for (const auto& row : data)
             if (row.size() != columns)
                 throw std::runtime_error("Все строки матрицы должны иметь одинаковую длину.");
+        this->rows = data.size();
+        this->columns = data.front().size();
+    }
+
+    Matrix::Matrix(std::vector<std::vector<int>>&& elements)
+    {
+        if (elements.empty() || elements.front().empty())
+            throw std::runtime_error("Матрица должна содержать хотя бы одну строку и один столбец.");
+        const size_t width = elements.front().size();
+        for (const auto& row : elements)
+            if (row.size() != width)
+                throw std::runtime_error("Все строки матрицы должны иметь одинаковую длину.");
+        rows = elements.size();
+        columns = width;
+        data = std::move(elements);
+    }
+    Matrix::Matrix(Matrix&& other) noexcept
+        : data(std::move(other.data)), rows(other.rows), columns(other.columns)
+    {
+        other.data.clear();
+        other.rows = other.columns = 0;
+    }
+    Matrix& Matrix::operator=(Matrix&& other) noexcept
+    {
+        if (this != &other)
+        {
+            data = std::move(other.data);
+            rows = other.rows;
+            columns = other.columns;
+            other.data.clear();
+            other.rows = other.columns = 0;
+        }
+        return *this;
     }
 
     bool Matrix::operator==(const Matrix& other) const { return data == other.data; }
@@ -97,8 +132,8 @@ namespace miit::algebra
         return *value;
     }
     int& Matrix::maximum() { return const_cast<int&>(static_cast<const Matrix&>(*this).maximum()); }
-    size_t Matrix::rowsCount() const { return data.size(); }
-    size_t Matrix::columnsCount() const { return data.empty() ? 0 : data.front().size(); }
+    size_t Matrix::rowsCount() const { return rows; }
+    size_t Matrix::columnsCount() const { return columns; }
     void Matrix::fill(const Generator& generator)
     {
         for (auto& row : data)
@@ -109,6 +144,7 @@ namespace miit::algebra
         if (columnIndex >= columnsCount() || columnsCount() <= 1)
             throw std::runtime_error("Некорректный индекс для удаления столбца.");
         for (auto& row : data) row.erase(row.begin() + static_cast<std::ptrdiff_t>(columnIndex));
+        --columns;
     }
     std::string Matrix::toString() const
     {
