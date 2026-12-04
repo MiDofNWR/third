@@ -7,7 +7,7 @@
 
 namespace miit::algebra
 {
-    Matrix::Matrix(int rows, int columns)
+    Matrix::Matrix(const int rows, const int columns)
     {
         if (rows <= 0 || columns <= 0)
             throw std::runtime_error("Размеры матрицы должны быть положительными.");
@@ -99,13 +99,13 @@ namespace miit::algebra
         return result;
     }
 
-    int* Matrix::operator[](int row)
+    int* Matrix::operator[](const int row)
     {
         if (row < 0 || static_cast<size_t>(row) >= data.size())
             throw std::runtime_error("Индекс выходит за пределы матрицы.");
         return data[static_cast<size_t>(row)].data();
     }
-    const int* Matrix::operator[](int row) const
+    const int* Matrix::operator[](const int row) const
     {
         if (row < 0 || static_cast<size_t>(row) >= data.size())
             throw std::runtime_error("Индекс выходит за пределы матрицы.");
@@ -139,7 +139,7 @@ namespace miit::algebra
         for (auto& row : data)
             for (int& element : row) element = generator.generate();
     }
-    void Matrix::removeColumn(size_t columnIndex)
+    void Matrix::removeColumn(const size_t columnIndex)
     {
         if (columnIndex >= columnsCount() || columnsCount() <= 1)
             throw std::runtime_error("Некорректный индекс для удаления столбца.");
