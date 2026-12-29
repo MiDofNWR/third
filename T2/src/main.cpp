@@ -2,13 +2,7 @@
 #include <iostream>
 
 /** @brief Выводит список найденных записей. */
-void printMatches(const std::vector<std::string>& matches) {
-    if (matches.empty()) {
-        std::cout << "  Совпадений нет\n";
-        return;
-    }
-    for (std::size_t i = 0; i < matches.size(); ++i) std::cout << "  " << matches[i] << '\n';
-}
+void printMatches(const std::vector<std::string>& matches);
 
 /** @brief Демонстрация каталога, расписания и продажи билетов. */
 int main() {
@@ -44,4 +38,12 @@ int main() {
     std::cout << "\nПродажи по сеансам\n";
     printMatches(cinema.salesReport());
     return 0;
+}
+
+void printMatches(const std::vector<std::string>& matches) {
+    if (matches.empty()) {
+        std::cout << "  Совпадений нет\n";
+        return;
+    }
+    for (std::size_t i = 0; i < matches.size(); ++i) std::cout << "  " << matches[i] << '\n';
 }
