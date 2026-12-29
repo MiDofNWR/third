@@ -12,12 +12,13 @@ bool Cinema::addFilm(const AnimatedFilm& film) {
 }
 std::size_t Cinema::getFilmCount() const { return featureFilms.size() + animatedFilms.size(); }
 std::string Cinema::getFilmDescription(std::size_t index) const {
-    return getFilm(index).description();
+    if (index < featureFilms.size()) return featureFilms[index].polymorphicDescription();
+    return animatedFilms.at(index - featureFilms.size()).polymorphicDescription();
 }
 bool Cinema::getFilmDescription(const std::string& title, std::string& description) const {
     const std::ptrdiff_t index = findFilm(title);
     if (index == -1) return false;
-    description = getFilm(static_cast<std::size_t>(index)).description();
+    description = getFilmDescription(static_cast<std::size_t>(index));
     return true;
 }
 bool Cinema::getSessionPrice(int number, std::string& title, int& price) const {
@@ -28,14 +29,10 @@ bool Cinema::getSessionPrice(int number, std::string& title, int& price) const {
     price = session.getPrice();
     return true;
 }
-const Film& Cinema::getFilm(std::size_t index) const {
-    if (index < featureFilms.size()) return featureFilms[index];
-    return animatedFilms.at(index - featureFilms.size());
-}
 std::ptrdiff_t Cinema::findFilm(const std::string& title) const {
     for (std::size_t i = 0; i < getFilmCount(); ++i) {
-        const Film& film = getFilm(i);
-        if (film.getTitle() == title) return static_cast<std::ptrdiff_t>(i);
+        if ((i < featureFilms.size() ? featureFilms[i].getTitle()
+            : animatedFilms[i - featureFilms.size()].getTitle()) == title) return static_cast<std::ptrdiff_t>(i);
     }
     return -1;
 }
@@ -43,7 +40,9 @@ bool Cinema::addSession(const Session& session) {
     const std::ptrdiff_t filmIndex = findFilm(session.getFilmTitle());
     if (filmIndex == -1 || findSession(session.getNumber()) != -1 || session.getNumber() <= 0
         || session.getHall() <= 0 || session.getAvailable() <= 0 || session.getPrice() < 0
-        || session.getSold() != 0 || getFilm(static_cast<std::size_t>(filmIndex)).getAgeLimit() != session.getAgeLimit()) return false;
+        || session.getSold() != 0 || (static_cast<std::size_t>(filmIndex) < featureFilms.size()
+            ? featureFilms[static_cast<std::size_t>(filmIndex)].getAgeLimit()
+            : animatedFilms[static_cast<std::size_t>(filmIndex) - featureFilms.size()].getAgeLimit()) != session.getAgeLimit()) return false;
     sessions.push_back(session);
     return true;
 }
