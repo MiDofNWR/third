@@ -1,10 +1,16 @@
 #include "Cinema.h"
 #include <iostream>
 
-/** @brief Выводит список найденных записей. */
+/**
+ * @brief Вывести найденные записи или сообщение об их отсутствии.
+ * @param matches Описания найденных записей.
+ */
 void printMatches(const std::vector<std::string>& matches);
 
-/** @brief Демонстрация каталога, расписания и продажи билетов. */
+/**
+ * @brief Точка входа: демонстрация каталога, расписания и продажи билетов.
+ * @return Код успешного завершения: 0.
+ */
 int main() {
     const FeatureFilm film("Космическое путешествие", "Экспедиция исследует далёкую планету.",
                            {"Иван Орлов", "Анна Миронова"}, {"Мария Соколова"}, 12, "Фантастика");
@@ -39,6 +45,7 @@ int main() {
     printMatches(cinema.salesReport());
     return 0;
 }
+
 
 void printMatches(const std::vector<std::string>& matches) {
     if (matches.empty()) {
