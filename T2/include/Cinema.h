@@ -13,35 +13,64 @@ private:
     std::vector<AnimatedFilm> animatedFilms; ///< Анимационные фильмы.
     std::vector<Session> sessions; ///< Зарегистрированные сеансы.
 public:
-    /** @brief Добавляет игровой фильм; одинаковые названия не допускаются. */
+    /** @brief Добавляет игровой фильм.
+     * @param film Фильм.
+     * @return false при повторном названии или отрицательном возрасте, иначе true. */
     bool addFilm(const FeatureFilm& film);
-    /** @brief Добавляет анимационный фильм; одинаковые названия не допускаются. */
+    /** @brief Добавляет анимационный фильм.
+     * @param film Фильм.
+     * @return false при повторном названии или отрицательном возрасте, иначе true. */
     bool addFilm(const AnimatedFilm& film);
-    /** @brief Возвращает количество фильмов. */
+    /** @brief Получить число фильмов. @return Количество фильмов. */
     std::size_t getFilmCount() const;
-    /** @brief Возвращает полиморфное описание фильма по индексу. */
+    /** @brief Формирует полиморфное описание фильма.
+     * @param index Индекс в каталоге.
+     * @return Описание фильма.
+     * @throw std::out_of_range Если индекс вне каталога. */
     std::string getFilmDescription(std::size_t index) const;
-    /** @brief Записывает описание фильма по названию; возвращает false, если фильм не найден. */
+    /** @brief Получает описание по названию.
+     * @param title Точное название.
+     * @param description Описание; не изменяется, если фильм не найден.
+     * @return true, если фильм найден. */
     bool getFilmDescription(const std::string& title, std::string& description) const;
-    /** @brief Записывает название фильма и цену сеанса; возвращает false, если сеанс не найден. */
+    /** @brief Получает название фильма и цену сеанса.
+     * @param number Номер сеанса.
+     * @param title Название; не изменяется, если сеанс не найден.
+     * @param price Цена в целых рублях; не изменяется, если сеанс не найден.
+     * @return true, если сеанс найден. */
     bool getSessionPrice(int number, std::string& title, int& price) const;
-    /** @brief Возвращает фильм по индексу как объект базового типа. */
+    /** @brief Получает фильм по индексу.
+     * @param index Индекс в каталоге.
+     * @return Ссылка на существующий объект наследника Film в каталоге; добавление фильмов может сделать её недействительной.
+     * @throw std::out_of_range Если индекс вне каталога. */
     const Film& getFilm(std::size_t index) const;
-    /** @brief Ищет фильм по точному названию; возвращает nullptr, если фильм не найден. */
-    const Film* findFilm(const std::string& title) const;
-    /**
-     * @brief Добавляет сеанс зарегистрированного фильма.
-     * @return false при неизвестном фильме, повторном номере или недопустимых числовых данных.
-     */
+    /** @brief Ищет фильм.
+     * @param title Точное название.
+     * @return Индекс в каталоге или -1, если фильм не найден. */
+    std::ptrdiff_t findFilm(const std::string& title) const;
+    /** @brief Добавляет сеанс зарегистрированного фильма.
+     * @param session Сеанс.
+     * @return false, если фильм не найден, возраст не совпадает, номер повторяется, номер или зал неположителен, свободных мест нет, цена отрицательна или билеты уже проданы; иначе true. */
     bool addSession(const Session& session);
-    /** @brief Ищет сеанс по номеру; возвращает nullptr, если сеанс не найден. */
-    const Session* findSession(int number) const;
-    /** @brief Возвращает описания сеансов, начинающихся в указанную дату и время. */
+    /** @brief Ищет сеанс.
+     * @param number Номер сеанса.
+     * @return Индекс сеанса или -1, если он не найден. */
+    std::ptrdiff_t findSession(int number) const;
+    /** @brief Ищет сеансы по времени начала.
+     * @param date Дата в формате ГГГГ-ММ-ДД.
+     * @param time Время в формате ЧЧ:ММ.
+     * @return Описания совпавших сеансов. */
     std::vector<std::string> sessionsAt(const std::string& date, const std::string& time) const;
-    /** @brief Возвращает описания сеансов указанного зала за указанную дату. */
+    /** @brief Ищет сеансы в зале за дату.
+     * @param date Дата в формате ГГГГ-ММ-ДД.
+     * @param hall Номер зала.
+     * @return Описания совпавших сеансов. */
     std::vector<std::string> filmsInHall(const std::string& date, int hall) const;
-    /** @brief Продаёт билет на сеанс указанного фильма; возвращает результат продажи. */
+    /** @brief Продаёт билет на сеанс фильма.
+     * @param number Номер сеанса.
+     * @param title Точное название фильма.
+     * @return true при продаже; false, если сеанс или фильм не совпадает либо мест нет. */
     bool sellTicket(int number, const std::string& title);
-    /** @brief Возвращает отчёт о продажах для каждого сеанса. */
+    /** @brief Возвращает отчёт о продажах для каждого сеанса. @return Описания сеансов с числом продаж и выручкой в рублях. */
     std::vector<std::string> salesReport() const;
 };
