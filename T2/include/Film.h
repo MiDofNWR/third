@@ -30,6 +30,8 @@ public:
     int getAgeLimit() const;
     /** @brief Формирует общую часть описания фильма. @return Общая часть описания. */
     std::string commonDescription() const;
+    /** @brief Получить описание через виртуальный метод. @return Описание фильма. */
+    std::string polymorphicDescription() const;
     /** @brief Возвращает описание фильма с учётом его вида. @return Текст описания. */
     virtual std::string description() const = 0;
 };
