@@ -13,24 +13,23 @@ private:
     int ageLimit; ///< Минимальный возраст зрителя; 0 означает отсутствие ограничения.
 
 public:
-    /**
-     * @brief Создаёт фильм.
+    /** @brief Создаёт фильм.
      * @param title Название.
      * @param plot Краткое содержание.
      * @param actors Актёры.
      * @param directors Режиссёры.
-     * @param ageLimit Минимальный возраст.
-     */
+     * @param ageLimit Минимальный возраст. */
     Film(const std::string& title, const std::string& plot,
          const std::vector<std::string>& actors, const std::vector<std::string>& directors, int ageLimit);
+    /** @brief Уничтожает фильм через виртуальный деструктор. */
     virtual ~Film();
 
-    /** @brief Возвращает название фильма. */
+    /** @brief Получить название фильма. @return Название фильма. */
     const std::string& getTitle() const;
-    /** @brief Возвращает возрастное ограничение. */
+    /** @brief Возвращает возрастное ограничение. @return Возрастное ограничение в годах. */
     int getAgeLimit() const;
-    /** @brief Формирует общую часть описания фильма. */
+    /** @brief Формирует общую часть описания фильма. @return Общая часть описания. */
     std::string commonDescription() const;
-    /** @brief Возвращает описание фильма с учётом его вида. */
+    /** @brief Возвращает описание фильма с учётом его вида. @return Текст описания. */
     virtual std::string description() const = 0;
 };
