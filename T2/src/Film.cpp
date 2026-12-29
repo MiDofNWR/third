@@ -7,6 +7,7 @@ Film::Film(const std::string& title, const std::string& plot,
 Film::~Film() = default;
 const std::string& Film::getTitle() const { return title; }
 int Film::getAgeLimit() const { return ageLimit; }
+std::string Film::polymorphicDescription() const { return description(); }
 std::string Film::commonDescription() const {
     std::string actorNames;
     std::string directorNames;
