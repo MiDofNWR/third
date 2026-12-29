@@ -39,11 +39,6 @@ public:
      * @param price Цена в целых рублях; не изменяется, если сеанс не найден.
      * @return true, если сеанс найден. */
     bool getSessionPrice(int number, std::string& title, int& price) const;
-    /** @brief Получает фильм по индексу.
-     * @param index Индекс в каталоге.
-     * @return Ссылка на существующий объект наследника Film в каталоге; добавление фильмов может сделать её недействительной.
-     * @throw std::out_of_range Если индекс вне каталога. */
-    const Film& getFilm(std::size_t index) const;
     /** @brief Ищет фильм.
      * @param title Точное название.
      * @return Индекс в каталоге или -1, если фильм не найден. */
