@@ -27,18 +27,18 @@ public:
      * @param index Индекс в каталоге.
      * @return Описание фильма.
      * @throw std::out_of_range Если индекс вне каталога. */
-    std::string getFilmDescription(std::size_t index) const;
+    std::string getFilmDescription(const std::size_t index) const;
     /** @brief Получает описание по названию.
      * @param title Точное название.
      * @param description Описание; не изменяется, если фильм не найден.
      * @return true, если фильм найден. */
-    bool getFilmDescription(const std::string& title, std::string& description) const;
+    bool getFilmDescription(const std::string& title, const std::string& description) const;
     /** @brief Получает название фильма и цену сеанса.
      * @param number Номер сеанса.
      * @param title Название; не изменяется, если сеанс не найден.
      * @param price Цена в целых рублях; не изменяется, если сеанс не найден.
      * @return true, если сеанс найден. */
-    bool getSessionPrice(int number, std::string& title, int& price) const;
+    bool getSessionPrice(const int number, std::string& title, const int& price) const;
     /** @brief Ищет фильм.
      * @param title Точное название.
      * @return Индекс в каталоге или -1, если фильм не найден. */
