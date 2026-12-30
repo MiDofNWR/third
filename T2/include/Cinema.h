@@ -32,7 +32,7 @@ public:
      * @param title Точное название.
      * @param description Описание; не изменяется, если фильм не найден.
      * @return true, если фильм найден. */
-    bool getFilmDescription(const std::string& title, const std::string& description) const;
+    bool getFilmDescription(const std::string& title, std::string& description) const;
     /** @brief Получает название фильма и цену сеанса.
      * @param number Номер сеанса.
      * @param title Название; не изменяется, если сеанс не найден.
@@ -60,7 +60,7 @@ public:
      * @param date Дата в формате ГГГГ-ММ-ДД.
      * @param hall Номер зала.
      * @return Описания совпавших сеансов. */
-     std::vector<std::string> filmsInHall(const std::string& date, const int hall) const;
+    std::vector<std::string> filmsInHall(const std::string& date,const int hall) const;
     /** @brief Продаёт билет на сеанс фильма.
      * @param number Номер сеанса.
      * @param title Точное название фильма.
