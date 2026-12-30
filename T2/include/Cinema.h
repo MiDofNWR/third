@@ -60,7 +60,7 @@ public:
      * @param date Дата в формате ГГГГ-ММ-ДД.
      * @param hall Номер зала.
      * @return Описания совпавших сеансов. */
-    std::vector<std::string> filmsInHall(const std::string& date, int hall) const;
+     std::vector<std::string> filmsInHall(const std::string& date, const int hall) const;
     /** @brief Продаёт билет на сеанс фильма.
      * @param number Номер сеанса.
      * @param title Точное название фильма.
