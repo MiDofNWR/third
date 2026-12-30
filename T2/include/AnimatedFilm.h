@@ -13,9 +13,9 @@ public:
      * @param directors Режиссёры.
      * @param ageLimit Минимальный возраст.
      * @param animationType Вид анимации. */
-    AnimatedFilm(const std::string& title, const std::string& plot,
+     AnimatedFilm(const std::string& title, const std::string& plot,
                  const std::vector<std::string>& actors, const std::vector<std::string>& directors,
-                 int ageLimit, const std::string& animationType);
+                 const int ageLimit, const std::string& animationType);
     /** @brief Возвращает описание анимационного фильма. @return Текст описания. */
     std::string description() const override;
 };
