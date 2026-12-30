@@ -2,7 +2,7 @@
 #include <cstddef>
 
 Film::Film(const std::string& title, const std::string& plot,
-           const std::vector<std::string>& actors, const std::vector<std::string>& directors, int ageLimit)
+           const std::vector<std::string>& actors, const std::vector<std::string>& directors, const int ageLimit)
     : title(title), plot(plot), actors(actors), directors(directors), ageLimit(ageLimit) {}
 Film::~Film() = default;
 const std::string& Film::getTitle() const { return title; }
