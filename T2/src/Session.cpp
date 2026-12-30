@@ -1,6 +1,6 @@
 #include "Session.h"
-Session::Session(int number, const Film& film, const std::string& date, const std::string& time,
-                 int hall, int capacity, int price)
+Session::Session(const int number, const Film& film, const std::string& date, const std::string& time,
+                 const int hall, const int capacity, const int price)
     : number(number), filmTitle(film.getTitle()), ageLimit(film.getAgeLimit()), date(date), time(time),
       hall(hall), capacity(capacity), price(price), sold(0) {}
 int Session::getNumber() const { return number; }
