@@ -20,7 +20,7 @@ public:
      * @param directors Режиссёры.
      * @param ageLimit Минимальный возраст. */
     Film(const std::string& title, const std::string& plot,
-         const std::vector<std::string>& actors, const std::vector<std::string>& directors, int ageLimit);
+         const std::vector<std::string>& actors, const std::vector<std::string>& directors, const int ageLimit);
     /** @brief Уничтожает фильм через виртуальный деструктор. */
     virtual ~Film();
 
