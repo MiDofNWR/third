@@ -23,8 +23,8 @@ public:
      * @param hall Номер зала.
      * @param capacity Количество мест.
      * @param price Цена билета в целых рублях. */
-    Session(int number, const Film& film, const std::string& date, const std::string& time,
-            int hall, int capacity, int price);
+    Session(const int number, const Film& film, const std::string& date, const std::string& time,
+const int hall, const int capacity, const int price);
     /** @brief Получить номер сеанса. @return Номер сеанса. */
     int getNumber() const;
     /** @brief Получить название фильма. @return Название фильма. */
