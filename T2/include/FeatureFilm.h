@@ -15,7 +15,7 @@ public:
      * @param genre Жанр. */
     FeatureFilm(const std::string& title, const std::string& plot,
                 const std::vector<std::string>& actors, const std::vector<std::string>& directors,
-                int ageLimit, const std::string& genre);
+                const int ageLimit, const std::string& genre);
     /** @brief Возвращает описание игрового фильма. @return Текст описания. */
     std::string description() const override;
 };
