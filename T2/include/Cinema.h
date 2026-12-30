@@ -38,7 +38,7 @@ public:
      * @param title Название; не изменяется, если сеанс не найден.
      * @param price Цена в целых рублях; не изменяется, если сеанс не найден.
      * @return true, если сеанс найден. */
-    bool getSessionPrice(const int number, std::string& title, const int& price) const;
+    bool getSessionPrice(const int number, std::string& title, int& price) const;
     /** @brief Ищет фильм.
      * @param title Точное название.
      * @return Индекс в каталоге или -1, если фильм не найден. */
