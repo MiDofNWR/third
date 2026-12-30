@@ -65,7 +65,7 @@ public:
      * @param number Номер сеанса.
      * @param title Точное название фильма.
      * @return true при продаже; false, если сеанс или фильм не совпадает либо мест нет. */
-    bool sellTicket(int number, const std::string& title);
+    bool sellTicket(const int number, const std::string& title);
     /** @brief Возвращает отчёт о продажах для каждого сеанса. @return Описания сеансов с числом продаж и выручкой в рублях. */
     std::vector<std::string> salesReport() const;
 };
