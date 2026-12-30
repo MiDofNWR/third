@@ -50,7 +50,7 @@ public:
     /** @brief Ищет сеанс.
      * @param number Номер сеанса.
      * @return Индекс сеанса или -1, если он не найден. */
-    std::ptrdiff_t findSession(int number) const;
+    std::ptrdiff_t findSession(const int number) const;
     /** @brief Ищет сеансы по времени начала.
      * @param date Дата в формате ГГГГ-ММ-ДД.
      * @param time Время в формате ЧЧ:ММ.
